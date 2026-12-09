@@ -9,17 +9,21 @@ void zadanie3();
 void zadanie4();
 float srednia(float* tablica, int rozmiar);
 void zadanie5();
-
-
+void zadanie6();
+void zadanie8();
+void zadanie12();
 
 
 int main()
 {
-	zadanie1();
+	/*zadanie1();
     zadanie2_1();
 	zadanie3();
 	zadanie4();
     zadanie5();
+    zadanie6();*/
+    zadanie8();
+    zadanie12();
 }
 
 void zadanie1() {
@@ -50,7 +54,7 @@ void zadanie2_1() {
 void zadanie3() {
     int rozmiar;
 
-    cout << "Podaj rozmiar tablicy: ";
+    cout << endl << "Podaj rozmiar tablicy: ";
     cin >> rozmiar;
 
     float* tablica = new float[rozmiar];
@@ -183,5 +187,187 @@ void zadanie5() {
     delete[] iloczyn;
 }
 
+void zadanie6() {
+    int n;
+
+    cout << "Podaj wymiar macierzy kwadratowej: ";
+    cin >> n;
+
+    int** A = new int* [n];
+    int** B = new int* [n];
+    int** C = new int* [n];
+
+    for (int i = 0; i < n; i++)
+    {
+        A[i] = new int[n];
+        B[i] = new int[n];
+        C[i] = new int[n];
+    }
+
+    cout << "\nPodaj elementy pierwszej macierzy:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            cin >> A[i][j];
+        }
+    }
+
+    cout << "\nPodaj elementy drugiej macierzy:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            cin >> B[i][j];
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            C[i][j] = A[i][j] + B[i][j];
+        }
+    }
+
+    cout << "\nSuma macierzy:" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            cout << C[i][j] << "\t";
+        }
+
+        cout << endl;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        delete[] A[i];
+        delete[] B[i];
+        delete[] C[i];
+    }
+
+    delete[] A;
+    delete[] B;
+    delete[] C;
+}
+void zadanie8() {
+    int x, y;
+
+    cout << "Podaj wymiar x tablicy: ";
+    cin >> x;
+    cout << "Podaj wymiar y tablicy: ";
+    cin >> y;
+
+    int** A = new int* [x];
+    for (int i = 0; i < x; i++)
+    {
+        A[i] = new int[y];
+    }
+
+    cout << "\nPodaj elementy macierzy:" << endl;
+
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < y; j++)
+        {
+            cout << "A[" << i << "][" << j << "] = ";
+            cin >> A[i][j];
+        }
+    }
+
+    int** T = new int* [y];
+
+    for (int i = 0; i < y; i++)
+    {
+        T[i] = new int[x];
+    }
+
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < y; j++)
+        {
+            T[j][i] = A[i][j];
+        }
+    }
+
+    cout << "\nMacierz A:" << endl;
+
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < y; j++)
+        {
+            cout << A[i][j] << "\t";
+        }
+
+        cout << endl;
+    }
+
+    cout << "\nMacierz transponowana T:" << endl;
+
+    for (int i = 0; i < y; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            cout << T[i][j] << "\t";
+        }
+
+        cout << endl;
+    }
+
+    for (int i = 0; i < x; i++)
+    {
+        delete[] A[i];
+    }
+
+    delete[] A;
+
+    for (int i = 0; i < y; i++)
+    {
+        delete[] T[i];
+    }
+
+    delete[] T;
+
+}
+void zadanie12() {
+    int** tablica = new int* [10];
+
+    for (int i = 0; i < 10; i++)
+    {
+        tablica[i] = new int[i + 1];
+    }
+
+    for (int i = 0; i < 10; i++)
+    {
+        for (int j = 0; j <= i; j++)
+        {
+            tablica[i][j] = (i + 1) * (j + 1);
+        }
+    }
+
+    cout << "TABLICZKA MNOZENIA DO 10" << endl << endl;
+
+    for (int i = 0; i < 10; i++)
+    {
+        for (int j = 0; j <= i; j++)
+        {
+            cout << tablica[i][j] << "\t";
+        }
+
+        cout << endl;
+    }
+
+    for (int i = 0; i < 10; i++)
+    {
+        delete[] tablica[i];
+    }
+
+    delete[] tablica;
+}
 
 
